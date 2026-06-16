@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="Documentuzinho legal" content="Coisa pra ela passar raiva">
+    <title>Pedido irrecusável</title>
+
+
+    <!-- Usa uma fonte baixada da internet, ou seja, sua própria fonte personalizada -->
+    <style>
+        @font-face {
+            font-family: 'darling';
+            src: url(../Darling.txt.ttf);
+        }
+
+
+
+        /* Coloquei uma imagem de fundo e configurei para que ela fique no centro e cubra o fundo inteiro */
+        body {
+            background-image: url(https://c4.wallpaperflare.com/wallpaper/348/987/780/hearts-red-love-flowers-wallpaper-preview.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+        }
+
+
+        /* Formatei o painel no centro, com dergadê nas cores e a imagem no centro. Defini também a fonte da página. */
+        .painel {
+            margin: auto;
+            background-image: linear-gradient(rgba(245, 245, 245, 0.568), rgba(255, 0, 0, 0.363));
+            width: 500px;
+            height: 550px;
+            border-radius: 10px;
+            text-align: center;
+            padding-top: 50px;
+            font-family: 'darling', sans-serif;
+            text-decoration: dashed;
+            text-shadow: 50px;
+        }
+
+
+        /* Criei o botão sim e formatei ele */
+        #sim {
+            width: 60px;
+            height: 40px;
+            background-color: rgb(255, 0, 55);
+            border: white;
+            border-radius: 10px;
+            color: white;
+            margin-left: -170px;
+        }
+
+
+        /* Criei o botão não e formatei ele, deixando ele pronto para receber o script */
+        #nao {
+            position: absolute;
+            margin-left: 100px;
+            width: 60px;
+            height: 40px;
+            background-color: rgb(255, 0, 55);
+            border: white;
+            border-radius: 10px;
+            color: white;
+        }
+
+
+        /* Arrumei a imagem para ficar do tamanho certo no centro do painel e coloquei uma borda nela */
+        img {
+            border-radius: 10px;
+            width: 400px;
+        }
+
+
+        /* Deixei a fonte do pedido de namoro em vermelho */
+        h3 {
+            color: red;
+            text-decoration: underline;
+            text-shadow: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- Criei a div do painel e coloquei a imagem, bem como os textos e criei a variável do botão fujão -->
+    <div class="painel">
+
+        <h1> Amor, eu te amo muito!!! </h1>
+
+        <img src="https://i.pinimg.com/736x/f6/21/53/f62153e925544308952c15f9776dbfb7.jpg" alt="">
+
+        <h3> Aceita ser minha Jade? </h3>
+
+        <a href="https://youtu.be/dWpGsK8Md28?si=lsgT2ZWaGxsFdhwz&t=123"> <button id="sim"> Sim! </button> </a>
+        <button onmouseover="fuja()" id="nao"> Não! </button>
+    </div>
+
+
+    <!-- Criei o script que faz o botão se movimentar aleatóriamente pela página quando o maouse passa sobre ele -->
+    <script>
+        function fuja() {
+            var botaoNao = document.getElementById("nao")
+
+            /* Cria a variável de movimento*/
+            var larguraJanela = window.innerWidth;
+            var alturaJanela = window.innerHeight;
+
+            var maxX = larguraJanela - botaoNao.offsetWidth;
+            var maxY = alturaJanela - botaoNao.offsetHeight;
+            /* Conta para que o botão vá para um lugar aleatório da página*/
+            var aleatorioX = Math.floor(Math.random() * maxX);
+            var aleatorioY = Math.floor(Math.random() * maxY);
+
+            botaoNao.style.left = aleatorioX + "px";
+            botaoNao.style.top = aleatorioY + "px";
+        }
+    </script>
+</body>
+
+</html>
